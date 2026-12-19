@@ -182,7 +182,6 @@
     document.getElementById('reset').addEventListener('click', function () { setTotal(Math.round(total / 60)); });
     presetBtns.forEach(function (b) {
       b.addEventListener('click', function () {
-        if (running && !confirm('Stop the current session and switch?')) return;
         setTotal(Number(b.dataset.min));
       });
     });
