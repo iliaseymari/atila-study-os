@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#111214;--surface:#191A1D;--surface2:#242529;--text:#F3F3F3;--muted:#92949B;--crimson:#B52D3B;--burgundy:#79222F;--border:rgba(243,243,243,.09)}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#111214}
+  body{font-family:"Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text)}
+  .stage{height:100%;padding:clamp(8px,1.4vw,14px);background:#111214}
+  .panel{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right;
+    padding:clamp(16px,2.2vw,28px) clamp(18px,2.6vw,34px);border-radius:22px;border:1px solid var(--border);
+    background:linear-gradient(155deg,#242529,#111214);
+    box-shadow:inset 0 1px 0 rgba(243,243,243,.06),0 10px 30px rgba(0,0,0,.25)}
+  .time{font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:1px;line-height:.9;font-size:clamp(44px,7.2vw,82px)}
+  .time small{font-size:.36em;font-weight:600;color:var(--muted);letter-spacing:.5px;margin-left:6px}
+  .date{margin-top:10px;font-size:clamp(11px,1.3vw,14px);color:var(--text);letter-spacing:.3px}
+  .date2{margin-top:3px;font-size:10px;color:var(--muted);letter-spacing:.2px}
+  @media (max-height:200px){
+    .stage{padding:6px}.panel{padding:12px 18px;border-radius:16px}
+    .time{font-size:44px}.date2{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="panel">
+    <div class="time"><span id="hm">--:--</span><small id="ss">:--</small></div>
+    <div class="date" id="date">&nbsp;</div>
+    <div class="date2" id="date2">&nbsp;</div>
+  </div>
+</div>
+<script>
+(function(){
+  function pad(n){return String(n).padStart(2,'0');}
+  var days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function tick(){
+    var now=new Date();
+    document.getElementById('hm').textContent=pad(now.getHours())+':'+pad(now.getMinutes());
+    document.getElementById('ss').textContent=':'+pad(now.getSeconds());
+    document.getElementById('date').textContent=days[now.getDay()]+' · '+now.getDate()+' '+months[now.getMonth()]+' '+now.getFullYear();
+    try{document.getElementById('date2').textContent=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);}catch(e){}
+  }
+  tick();setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
