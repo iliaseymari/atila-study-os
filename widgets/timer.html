@@ -4,189 +4,168 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Study Timer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0B0B0D;
-    --text:#F5F5F6;
-    --muted:#8A8A93;
-    --line:rgba(255,255,255,.08);
-    --red:#B32020;
-    --red-soft:#7F1616;
+    --bg:#111216;--surface:#191B20;--surface2:#22242B;--text:#F4F1EA;--muted:#999BA5;
+    --burgundy:#702332;--crimson:#B83A4A;--border:rgba(244,241,234,.10);--border2:rgba(244,241,234,.18);
   }
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:transparent}
-  body{
-    display:flex;
-    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-    color:var(--text);
-  }
-  button{font:inherit;color:inherit;cursor:pointer}
-  .card{
-    flex:1;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    gap:14px;
-    padding:22px 22px 20px;
-    border-radius:22px;
-    background:
-      radial-gradient(120% 140% at 100% 0%, rgba(255,255,255,.06), rgba(255,255,255,0) 55%),
-      var(--bg);
-    border:1px solid var(--line);
-  }
-  .top{
-    display:flex;align-items:center;justify-content:space-between;gap:10px;
-    font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted);
-  }
-  .label{display:flex;align-items:center;gap:8px}
-  .dot{width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block}
-  .status{letter-spacing:1.4px}
-  .ring-wrap{position:relative;display:flex;align-items:center;justify-content:center;min-height:150px}
-  svg.ring{width:min(168px,46vh,52vw);height:auto;transform:rotate(-90deg)}
-  @media (max-height: 300px){
-    .card{padding:14px 16px;gap:8px}
-    .hint{display:none}
-    .ring-wrap{min-height:0}
-    .presets button{padding:4px 8px}
-    .primary{padding:6px 12px}
-  }
-  .track{stroke:rgba(255,255,255,.08)}
-  .bar{stroke:var(--red);transition:stroke-dashoffset .4s linear}
-  .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-  .time{font-size:clamp(28px,7vw,36px);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:1px;line-height:1}
-  .sub{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}
+  html,body{margin:0;height:100%;background:#0B0C0E}
+  body{font-family:"Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text)}
+  button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+  .stage{height:100%;min-height:230px;padding:clamp(10px,1.6vw,18px);
+    background:linear-gradient(160deg, rgba(17,18,22,.58), rgba(17,18,22,.78)),url("../assets/cover-school.jpg") center/cover no-repeat}
+  .glass{height:100%;display:flex;flex-direction:column;gap:10px;padding:clamp(14px,2vw,22px);border-radius:24px;
+    background:linear-gradient(155deg, rgba(34,36,43,.55), rgba(17,18,22,.48));
+    -webkit-backdrop-filter:blur(22px) saturate(130%);backdrop-filter:blur(22px) saturate(130%);
+    border:1px solid var(--border);
+    box-shadow:0 24px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(244,241,234,.09)}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .label{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:2.2px;text-transform:uppercase;color:var(--muted)}
+  .label .dot{width:6px;height:6px;border-radius:50%;background:var(--crimson);box-shadow:0 0 10px rgba(184,58,74,.8)}
+  .modes{display:flex;gap:4px;padding:3px;border-radius:999px;background:rgba(17,18,22,.55);border:1px solid var(--border)}
+  .modes button{padding:5px 12px;border-radius:999px;font-size:11px;letter-spacing:.6px;color:var(--muted);transition:all .25s ease}
+  .modes button.active{background:var(--crimson);color:#fff;box-shadow:0 6px 18px rgba(184,58,74,.35)}
+  .dial{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
+  svg.ring{width:min(190px,40vh);height:auto;max-width:100%;transform:rotate(-90deg)}
+  .track{stroke:rgba(244,241,234,.08)}
+  .bar{stroke:url(#grad);transition:stroke-dashoffset .5s linear}
+  .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;pointer-events:none}
+  .time{font-size:clamp(28px,5.4vh,42px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:1px;line-height:1}
+  .modeLabel{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
   .controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
-  .presets{display:flex;gap:6px;margin-right:4px}
-  .presets button{
-    border:1px solid var(--line);background:rgba(255,255,255,.03);
-    border-radius:9px;padding:6px 10px;font-size:12px;color:var(--muted);
+  .chips{display:flex;gap:6px}
+  .chips button{padding:5px 10px;border-radius:9px;border:1px solid var(--border);background:rgba(255,255,255,.03);font-size:11px;color:var(--muted);transition:all .2s ease}
+  .chips button.active{color:var(--text);border-color:rgba(184,58,74,.65);background:rgba(184,58,74,.16)}
+  .primary{padding:8px 18px;border-radius:11px;font-size:12px;font-weight:700;letter-spacing:.7px;color:#fff;background:linear-gradient(180deg,var(--crimson),#98303d);box-shadow:0 10px 26px rgba(184,58,74,.35);min-width:82px;transition:transform .2s ease,filter .2s ease}
+  .primary:hover{filter:brightness(1.08)}
+  .ghost{padding:8px 12px;border-radius:11px;font-size:11px;color:var(--muted);border:1px solid var(--border);transition:all .2s ease}
+  .ghost:hover{color:var(--text);border-color:var(--border2)}
+  @media (max-height:300px){
+    .stage{padding:8px}.glass{padding:12px 14px;gap:6px;border-radius:18px}
+    .chips button{padding:3px 8px}
   }
-  .presets button.active{color:#fff;border-color:rgba(179,32,32,.8);background:rgba(179,32,32,.16)}
-  .primary{
-    border:1px solid rgba(179,32,32,.9);background:var(--red);color:#fff;font-weight:600;
-    border-radius:10px;padding:8px 16px;font-size:13px;min-width:84px;
-  }
-  .ghost{
-    border:1px solid var(--line);background:transparent;border-radius:10px;
-    padding:8px 12px;font-size:12px;color:var(--muted);
-  }
-  .hint{font-size:10px;color:var(--muted);text-align:center;letter-spacing:.4px}
 </style>
 </head>
 <body>
-  <div class="card">
+<div class="stage">
+  <div class="glass">
     <div class="top">
-      <span class="label"><span class="dot"></span>Study timer</span>
-      <span class="status" id="status">READY</span>
+      <div class="label"><span class="dot"></span>Study timer</div>
+      <div class="modes">
+        <button type="button" id="mFocus" class="active">Focus</button>
+        <button type="button" id="mBreak">Break</button>
+      </div>
     </div>
-    <div class="ring-wrap">
+    <div class="dial">
       <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
-        <circle class="track" cx="100" cy="100" r="86" fill="none" stroke-width="8"/>
-        <circle class="bar" id="bar" cx="100" cy="100" r="86" fill="none" stroke-width="8" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#B83A4A"/><stop offset="1" stop-color="#702332"/>
+          </linearGradient>
+        </defs>
+        <circle class="track" cx="100" cy="100" r="84" fill="none" stroke-width="7"/>
+        <circle class="bar" id="bar" cx="100" cy="100" r="84" fill="none" stroke-width="7" stroke-linecap="round"/>
       </svg>
       <div class="center">
         <div class="time" id="display">25:00</div>
-        <div class="sub" id="sub">minutes</div>
+        <div class="modeLabel" id="modeLabel">Focus</div>
       </div>
     </div>
     <div class="controls">
-      <div class="presets">
-        <button type="button" data-min="25" class="active">25</button>
-        <button type="button" data-min="45">45</button>
-        <button type="button" data-min="60">60</button>
-      </div>
+      <div class="chips" id="chips"></div>
       <button type="button" class="primary" id="toggle">Start</button>
       <button type="button" class="ghost" id="reset">Reset</button>
     </div>
-    <div class="hint" id="hint">Focus · 25 minutes</div>
   </div>
+</div>
 <script>
-  (function () {
-    var total = 25 * 60;
-    var remaining = total;
-    var timer = null;
-    var running = false;
-    var circ = 2 * Math.PI * 86;
-    var bar = document.getElementById('bar');
-    var display = document.getElementById('display');
-    var statusEl = document.getElementById('status');
-    var hint = document.getElementById('hint');
-    var toggleBtn = document.getElementById('toggle');
-    var presetBtns = Array.prototype.slice.call(document.querySelectorAll('.presets button'));
+(function(){
+  var circ=2*Math.PI*84;
+  var bar=document.getElementById('bar');
+  var display=document.getElementById('display');
+  var modeLabel=document.getElementById('modeLabel');
+  var toggleBtn=document.getElementById('toggle');
+  var chipsEl=document.getElementById('chips');
+  var mFocus=document.getElementById('mFocus');
+  var mBreak=document.getElementById('mBreak');
+  bar.style.strokeDasharray=circ;
 
-    bar.style.strokeDasharray = circ;
+  var state={mode:'focus',focus:25,brk:5,remaining:25*60,total:25*60,running:false,timer:null};
+  var presets={focus:[25,45,60],break:[5,10,15]};
 
-    function fmt(s) {
-      var m = Math.floor(s / 60), sec = s % 60;
-      return String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
-    }
-    function render() {
-      display.textContent = fmt(remaining);
-      bar.style.strokeDashoffset = String(circ * (1 - (remaining / total)));
-    }
-    function beep() {
-      try {
-        var Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        var ctx = new Ctx();
-        var osc = ctx.createOscillator();
-        var gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.value = 660;
-        gain.gain.setValueAtTime(0.0001, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.9);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(); osc.stop(ctx.currentTime + 1);
-      } catch (e) {}
-    }
-    function stopTimer() {
-      if (timer) { clearInterval(timer); timer = null; }
-      running = false;
-    }
-    function tick() {
-      remaining -= 1;
-      if (remaining <= 0) {
-        remaining = 0;
-        stopTimer();
-        statusEl.textContent = 'DONE';
-        toggleBtn.textContent = 'Start';
-        hint.textContent = 'Session complete';
-        beep();
-      }
-      render();
-    }
-    function setTotal(mins) {
-      stopTimer();
-      total = mins * 60;
-      remaining = total;
-      statusEl.textContent = 'READY';
-      toggleBtn.textContent = 'Start';
-      hint.textContent = 'Focus · ' + mins + ' minutes';
-      presetBtns.forEach(function (b) { b.classList.toggle('active', Number(b.dataset.min) === mins); });
-      render();
-    }
-    toggleBtn.addEventListener('click', function () {
-      if (running) {
-        stopTimer();
-        statusEl.textContent = 'PAUSED';
-        toggleBtn.textContent = 'Resume';
-      } else {
-        if (remaining === 0) remaining = total;
-        running = true;
-        statusEl.textContent = 'FOCUS';
-        toggleBtn.textContent = 'Pause';
-        timer = setInterval(tick, 1000);
-      }
+  function fmt(s){var m=Math.floor(s/60),x=s%60;return String(m).padStart(2,'0')+':'+String(x).padStart(2,'0');}
+  function render(){
+    display.textContent=fmt(state.remaining);
+    bar.style.strokeDashoffset=String(circ*(1-state.remaining/state.total));
+    modeLabel.textContent=state.mode==='focus'?'Focus':'Break';
+    mFocus.classList.toggle('active',state.mode==='focus');
+    mBreak.classList.toggle('active',state.mode==='break');
+    renderChips();
+  }
+  function renderChips(){
+    chipsEl.innerHTML='';
+    presets[state.mode].forEach(function(m){
+      var b=document.createElement('button');
+      b.type='button';b.textContent=m+'m';
+      var cur=state.mode==='focus'?state.focus:state.brk;
+      if(m===cur)b.className='active';
+      b.addEventListener('click',function(){setDuration(m);});
+      chipsEl.appendChild(b);
     });
-    document.getElementById('reset').addEventListener('click', function () { setTotal(Math.round(total / 60)); });
-    presetBtns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        setTotal(Number(b.dataset.min));
-      });
-    });
+  }
+  function stop(){ if(state.timer){clearInterval(state.timer);state.timer=null;} state.running=false; }
+  function setDuration(m){
+    stop();
+    if(state.mode==='focus'){state.focus=m;}else{state.brk=m;}
+    state.total=m*60;state.remaining=state.total;
+    toggleBtn.textContent='Start';
     render();
-  })();
+  }
+  function setMode(m){
+    stop();
+    state.mode=m;
+    state.total=(m==='focus'?state.focus:state.brk)*60;
+    state.remaining=state.total;
+    toggleBtn.textContent='Start';
+    render();
+  }
+  function beep(){
+    try{
+      var Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
+      var ctx=new Ctx();var o=ctx.createOscillator();var g=ctx.createGain();
+      o.type='sine';o.frequency.value=660;
+      g.gain.setValueAtTime(0.0001,ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.22,ctx.currentTime+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+0.9);
+      o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+1);
+    }catch(e){}
+  }
+  function tick(){
+    state.remaining-=1;
+    if(state.remaining<=0){
+      stop();state.remaining=0;beep();
+      state.mode=state.mode==='focus'?'break':'focus';
+      state.total=(state.mode==='focus'?state.focus:state.brk)*60;
+      state.remaining=state.total;
+      toggleBtn.textContent='Start';
+    }
+    render();
+  }
+  toggleBtn.addEventListener('click',function(){
+    if(state.running){stop();toggleBtn.textContent='Resume';}
+    else{if(state.remaining===0)state.remaining=state.total;state.running=true;toggleBtn.textContent='Pause';state.timer=setInterval(tick,1000);}
+  });
+  document.getElementById('reset').addEventListener('click',function(){
+    stop();state.total=(state.mode==='focus'?state.focus:state.brk)*60;state.remaining=state.total;toggleBtn.textContent='Start';render();
+  });
+  mFocus.addEventListener('click',function(){setMode('focus');});
+  mBreak.addEventListener('click',function(){setMode('break');});
+  render();
+})();
 </script>
 </body>
 </html>

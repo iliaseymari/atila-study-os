@@ -1,14 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#141416"/>
-      <stop offset="1" stop-color="#070708"/>
+      <stop offset="0" stop-color="#22242B"/>
+      <stop offset="0.55" stop-color="#191B20"/>
+      <stop offset="1" stop-color="#111216"/>
     </linearGradient>
   </defs>
   <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#bg)"/>
-  <rect x="4" y="4" width="120" height="120" rx="30" fill="none" stroke="#2A2A30" stroke-width="2"/>
-  <g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" transform="translate(33,33) scale(2.58)">
+  <rect x="4.5" y="4.5" width="119" height="119" rx="29.5" fill="none" stroke="rgba(244,241,234,0.16)" stroke-width="2"/>
+  <g fill="none" stroke="#F4F1EA" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" transform="translate(33,33) scale(2.58)">
     <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0zM22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>
   </g>
-  <circle cx="100" cy="28" r="5" fill="#B32020"/>
+  <circle cx="100" cy="28" r="5.5" fill="#B83A4A"/>
 </svg>
