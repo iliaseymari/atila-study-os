@@ -6,44 +6,37 @@
 <title>School Lessons — space card</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#111216;--surface:#191B20;--surface2:#22242B;--text:#F4F1EA;--muted:#999BA5;
-    --burgundy:#702332;--crimson:#B83A4A;--border:rgba(244,241,234,.12);
-  }
+  :root{--bg:#111216;--surface:#191B20;--surface2:#22242B;--text:#F4F1EA;--muted:#999BA5;--burgundy:#702332;--crimson:#B83A4A;--border:rgba(244,241,234,.10)}
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:#0B0C0E}
+  html,body{margin:0;height:100%;background:#0F1013}
   body{font-family:"Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text)}
-  a.card{position:relative;display:block;height:100%;min-height:210px;border-radius:26px;overflow:hidden;text-decoration:none;color:inherit;
-    border:1px solid var(--border);box-shadow:0 34px 90px rgba(0,0,0,.55);transition:border-color .4s ease}
-  .bg{position:absolute;inset:0;background:url("../assets/cover-school.jpg") center 45%/cover no-repeat;transform:scale(1.01);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-  a.card:hover .bg{transform:scale(1.06)}
+  a.card{position:relative;display:block;height:100%;min-height:170px;border-radius:22px;overflow:hidden;text-decoration:none;color:inherit;
+    border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.45);transition:border-color .35s ease}
+  .bg{position:absolute;inset:0;background:url("../assets/cover-school.jpg") center 48%/cover no-repeat;transform:scale(1.01);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+  a.card:hover .bg{transform:scale(1.05)}
   .veil{position:absolute;inset:0;background:
-      linear-gradient(90deg, rgba(10,11,13,.95) 0%, rgba(10,11,13,.80) 38%, rgba(10,11,13,.36) 68%, rgba(10,11,13,.10) 100%),
-      linear-gradient(180deg, rgba(10,11,13,.15), rgba(10,11,13,.55))}
-  .content{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,3vw,38px)}
-  .top{display:flex;align-items:center;justify-content:space-between}
-  .badge{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+    linear-gradient(90deg, rgba(9,10,12,.96) 0%, rgba(9,10,12,.82) 42%, rgba(9,10,12,.30) 78%, rgba(9,10,12,.12) 100%),
+    linear-gradient(180deg, rgba(9,10,12,.10), rgba(9,10,12,.55))}
+  .content{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(16px,2.3vw,26px)}
+  .badge{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;
     background:linear-gradient(160deg,#22242B,#101114);border:1px solid rgba(244,241,234,.16);
-    box-shadow:inset 0 1px 0 rgba(244,241,234,.12),0 8px 24px rgba(0,0,0,.4)}
-  .badge svg{width:24px;height:24px}
-  .num{font-size:10px;letter-spacing:2.6px;text-transform:uppercase;color:rgba(244,241,234,.55)}
-  .bottom{max-width:min(80%,580px)}
-  .kicker{font-size:10px;letter-spacing:2.4px;text-transform:uppercase;color:var(--crimson);font-weight:700;margin-bottom:9px;display:flex;align-items:center;gap:10px}
-  .kicker::before{content:"";width:26px;height:1px;background:var(--crimson);display:inline-block}
-  h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(30px,4.6vw,54px);line-height:1;margin:0 0 10px;letter-spacing:.2px}
-  .desc{color:#C9C7C0;font-size:clamp(12px,1.25vw,15px);line-height:1.5;margin:0 0 16px;max-width:46ch}
-  .cta{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:1.8px;text-transform:uppercase;font-weight:700;color:var(--text);
-    padding:9px 15px 9px 17px;border:1px solid rgba(244,241,234,.18);border-radius:999px;background:rgba(17,18,22,.35);transition:all .3s ease}
-  .cta svg{width:14px;height:14px;transition:transform .3s ease}
+    box-shadow:inset 0 1px 0 rgba(244,241,234,.12),0 6px 18px rgba(0,0,0,.4)}
+  .badge svg{width:20px;height:20px}
+  .bottom{max-width:84%}
+  h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(26px,3.4vw,40px);line-height:1;margin:0 0 7px;letter-spacing:.2px}
+  .desc{color:#C9C7C0;font-size:clamp(11px,1.15vw,13px);line-height:1.45;margin:0 0 13px;max-width:44ch}
+  .cta{display:inline-flex;align-items:center;gap:8px;font-size:10px;letter-spacing:1.7px;text-transform:uppercase;font-weight:700;color:var(--text);
+    padding:7px 12px 7px 14px;border:1px solid rgba(244,241,234,.18);border-radius:999px;background:rgba(17,18,22,.35);transition:all .3s ease}
+  .cta svg{width:12px;height:12px;transition:transform .3s ease}
   a.card:hover .cta{background:var(--crimson);border-color:var(--crimson);color:#fff}
   a.card:hover .cta svg{transform:translateX(3px)}
-  a.card:hover{border-color:rgba(184,58,74,.5)}
-  @media (max-height:260px){
+  a.card:hover{border-color:rgba(184,58,74,.45)}
+  @media (max-height:190px){
     .desc{display:none}
-    h2{font-size:30px}
-    .content{padding:16px 20px}
+    h2{font-size:26px}
+    .content{padding:14px 16px}
   }
 </style>
 </head>
@@ -52,14 +45,10 @@
   <div class="bg"></div>
   <div class="veil"></div>
   <div class="content">
-    <div class="top">
-      <div class="badge">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#F4F1EA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0zM22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
-      </div>
-      <div class="num">Space · 01</div>
+    <div class="badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#F4F1EA" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0zM22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
     </div>
     <div class="bottom">
-      <div class="kicker">Academic</div>
       <h2>School Lessons</h2>
       <p class="desc">Lessons, homework and exams — your academic home base.</p>
       <span class="cta">Open space

@@ -4,100 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0B0B0D;
-    --text:#F5F5F6;
-    --muted:#8A8A93;
-    --line:rgba(255,255,255,.08);
-    --red:#B32020;
-  }
+  :root{--bg:#111216;--surface:#191B20;--surface2:#22242B;--text:#F4F1EA;--muted:#999BA5;--crimson:#B83A4A;--border:rgba(244,241,234,.09)}
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:transparent}
-  body{
-    display:flex;
-    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-    color:var(--text);
-  }
-  .card{
-    flex:1;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    gap:12px;
-    padding:26px 30px;
-    border-radius:22px;
-    background:
-      radial-gradient(120% 140% at 0% 0%, rgba(255,255,255,.07), rgba(255,255,255,0) 55%),
-      var(--bg);
-    border:1px solid var(--line);
-  }
-  .top{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
-    font-size:10px;
-    letter-spacing:1.8px;
-    text-transform:uppercase;
-    color:var(--muted);
-  }
-  .label{display:flex;align-items:center;gap:8px}
-  .dot{width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block}
-  .zone{letter-spacing:1.4px}
-  .time{
-    display:flex;
-    align-items:baseline;
-    gap:8px;
-    line-height:1;
-    font-weight:700;
-    font-variant-numeric:tabular-nums;
-    letter-spacing:1px;
-  }
-  #hm{font-size:clamp(38px,9vw,54px)}
-  #ss{font-size:clamp(18px,4vw,24px);color:var(--muted);font-weight:600}
-  .dates{display:flex;flex-direction:column;gap:4px;margin-top:2px}
-  .date{font-size:14px;color:#D9D9DD}
-  .date.fa{font-size:12px;color:var(--muted);direction:rtl;text-align:left}
-  @media (max-height: 240px){
-    .card{padding:16px 20px;gap:6px}
-    #hm{font-size:34px}
-    .date.fa{display:none}
-  }
+  html,body{margin:0;height:100%;background:#0F1013}
+  body{font-family:"Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text)}
+  .stage{height:100%;padding:clamp(6px,1.2vw,12px);background:#0F1013}
+  .card{height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:6px;
+    padding:clamp(12px,1.7vw,18px) clamp(13px,1.9vw,20px);border-radius:20px;
+    background:linear-gradient(155deg,#1B1D22,#111216);border:1px solid var(--border);
+    box-shadow:inset 0 1px 0 rgba(244,241,234,.06),0 10px 30px rgba(0,0,0,.25)}
+  .label{display:flex;align-items:center;gap:8px;font-size:9px;letter-spacing:2.2px;text-transform:uppercase;color:var(--muted)}
+  .label i{width:6px;height:6px;border-radius:50%;background:var(--crimson);display:inline-block;box-shadow:0 0 10px rgba(184,58,74,.8)}
+  .time{font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.8px;line-height:1;font-size:clamp(30px,7.2vh,46px)}
+  .time small{font-size:.4em;font-weight:600;color:var(--muted);letter-spacing:.6px;margin-left:5px}
+  .dates{display:flex;flex-direction:column;gap:2px}
+  .date{font-size:clamp(10px,1.3vw,12px);color:#D9D5CC;letter-spacing:.2px}
+  .date2{font-size:10px;color:var(--muted);letter-spacing:.2px}
+  @media (max-height:170px){.stage{padding:5px}.card{padding:10px 12px;border-radius:16px}.date2{display:none}.time{font-size:30px}}
 </style>
 </head>
 <body>
+<div class="stage">
   <div class="card">
-    <div class="top">
-      <span class="label"><span class="dot"></span>Local time</span>
-      <span class="zone">Tehran · UTC+3:30</span>
-    </div>
-    <div class="time"><span id="hm">--:--</span><span id="ss">:--</span></div>
+    <div class="label"><i></i>Local time</div>
+    <div class="time"><span id="hm">--:--</span><small id="ss">:--</small></div>
     <div class="dates">
       <div class="date" id="date">&nbsp;</div>
-      <div class="date fa" id="dateFa">&nbsp;</div>
+      <div class="date2" id="date2">&nbsp;</div>
     </div>
   </div>
+</div>
 <script>
-  (function () {
-    function pad(n) { return String(n).padStart(2, '0'); }
-    var dayNames = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-    var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-    function tick() {
-      var now = new Date();
-      document.getElementById('hm').textContent = pad(now.getHours()) + ':' + pad(now.getMinutes());
-      document.getElementById('ss').textContent = ':' + pad(now.getSeconds());
-      document.getElementById('date').textContent = dayNames[now.getDay()] + ' · ' + now.getDate() + ' ' + months[now.getMonth()] + ' ' + now.getFullYear();
-      try {
-        var fa = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { weekday:'long', day:'numeric', month:'long', year:'numeric' }).format(now);
-        document.getElementById('dateFa').textContent = fa;
-      } catch (e) {
-        document.getElementById('dateFa').textContent = '';
-      }
-    }
-    tick();
-    setInterval(tick, 1000);
-  })();
+(function(){
+  function pad(n){return String(n).padStart(2,'0');}
+  var days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function tick(){
+    var now=new Date();
+    document.getElementById('hm').textContent=pad(now.getHours())+':'+pad(now.getMinutes());
+    document.getElementById('ss').textContent=':'+pad(now.getSeconds());
+    document.getElementById('date').textContent=days[now.getDay()]+' · '+now.getDate()+' '+months[now.getMonth()]+' '+now.getFullYear();
+    try{document.getElementById('date2').textContent=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);}catch(e){}
+  }
+  tick();setInterval(tick,1000);
+})();
 </script>
 </body>
 </html>

@@ -8,73 +8,53 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#111216;--surface:#191B20;--surface2:#22242B;--text:#F4F1EA;--muted:#999BA5;
-    --burgundy:#702332;--crimson:#B83A4A;--border:rgba(244,241,234,.10);--border2:rgba(244,241,234,.18);
-  }
+  :root{--bg:#111216;--surface:#191B20;--surface2:#22242B;--text:#F4F1EA;--muted:#999BA5;--burgundy:#702332;--crimson:#B83A4A;--border:rgba(244,241,234,.09);--border2:rgba(244,241,234,.18)}
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:#0B0C0E}
+  html,body{margin:0;height:100%;background:#0F1013}
   body{font-family:"Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text)}
   button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-  .stage{height:100%;min-height:230px;padding:clamp(10px,1.6vw,18px);
-    background:linear-gradient(160deg, rgba(17,18,22,.58), rgba(17,18,22,.78)),url("../assets/cover-school.jpg") center/cover no-repeat}
-  .glass{height:100%;display:flex;flex-direction:column;gap:10px;padding:clamp(14px,2vw,22px);border-radius:24px;
-    background:linear-gradient(155deg, rgba(34,36,43,.55), rgba(17,18,22,.48));
-    -webkit-backdrop-filter:blur(22px) saturate(130%);backdrop-filter:blur(22px) saturate(130%);
-    border:1px solid var(--border);
-    box-shadow:0 24px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(244,241,234,.09)}
-  .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .label{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:2.2px;text-transform:uppercase;color:var(--muted)}
-  .label .dot{width:6px;height:6px;border-radius:50%;background:var(--crimson);box-shadow:0 0 10px rgba(184,58,74,.8)}
-  .modes{display:flex;gap:4px;padding:3px;border-radius:999px;background:rgba(17,18,22,.55);border:1px solid var(--border)}
-  .modes button{padding:5px 12px;border-radius:999px;font-size:11px;letter-spacing:.6px;color:var(--muted);transition:all .25s ease}
-  .modes button.active{background:var(--crimson);color:#fff;box-shadow:0 6px 18px rgba(184,58,74,.35)}
-  .dial{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
-  svg.ring{width:min(190px,40vh);height:auto;max-width:100%;transform:rotate(-90deg)}
-  .track{stroke:rgba(244,241,234,.08)}
-  .bar{stroke:url(#grad);transition:stroke-dashoffset .5s linear}
-  .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;pointer-events:none}
-  .time{font-size:clamp(28px,5.4vh,42px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:1px;line-height:1}
-  .modeLabel{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
-  .controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
-  .chips{display:flex;gap:6px}
-  .chips button{padding:5px 10px;border-radius:9px;border:1px solid var(--border);background:rgba(255,255,255,.03);font-size:11px;color:var(--muted);transition:all .2s ease}
-  .chips button.active{color:var(--text);border-color:rgba(184,58,74,.65);background:rgba(184,58,74,.16)}
-  .primary{padding:8px 18px;border-radius:11px;font-size:12px;font-weight:700;letter-spacing:.7px;color:#fff;background:linear-gradient(180deg,var(--crimson),#98303d);box-shadow:0 10px 26px rgba(184,58,74,.35);min-width:82px;transition:transform .2s ease,filter .2s ease}
+  .stage{height:100%;padding:clamp(6px,1.2vw,12px);background:#0F1013}
+  .card{height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:7px;
+    padding:clamp(12px,1.7vw,18px) clamp(13px,1.9vw,20px);border-radius:20px;
+    background:linear-gradient(155deg,#1B1D22,#111216);border:1px solid var(--border);
+    box-shadow:inset 0 1px 0 rgba(244,241,234,.06),0 10px 30px rgba(0,0,0,.25)}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .label{display:flex;align-items:center;gap:7px;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+  .label i{width:6px;height:6px;border-radius:50%;background:var(--crimson);display:inline-block}
+  .modes{display:flex;gap:3px;padding:2px;border-radius:999px;background:rgba(17,18,22,.6);border:1px solid var(--border)}
+  .modes button{padding:3px 9px;border-radius:999px;font-size:10px;color:var(--muted);transition:all .2s ease}
+  .modes button.active{background:var(--crimson);color:#fff}
+  .dial{display:flex;flex-direction:column;align-items:center;gap:1px;margin-top:-2px}
+  .time{font-size:clamp(26px,5.6vh,36px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.8px;line-height:1}
+  .modeLabel{font-size:9px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted)}
+  .progress{height:4px;border-radius:99px;background:rgba(244,241,234,.08);overflow:hidden}
+  .progress i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,var(--burgundy),var(--crimson));transition:width .45s linear}
+  .controls{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:center}
+  .chips{display:flex;gap:4px}
+  .chips button{padding:3px 7px;border-radius:8px;border:1px solid var(--border);font-size:10px;color:var(--muted);transition:all .2s ease}
+  .chips button.active{color:var(--text);border-color:rgba(184,58,74,.6);background:rgba(184,58,74,.15)}
+  .primary{padding:5px 12px;border-radius:9px;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(180deg,var(--crimson),#93303c);min-width:62px;transition:filter .2s ease}
   .primary:hover{filter:brightness(1.08)}
-  .ghost{padding:8px 12px;border-radius:11px;font-size:11px;color:var(--muted);border:1px solid var(--border);transition:all .2s ease}
+  .ghost{padding:5px 9px;border-radius:9px;font-size:10px;color:var(--muted);border:1px solid var(--border)}
   .ghost:hover{color:var(--text);border-color:var(--border2)}
-  @media (max-height:300px){
-    .stage{padding:8px}.glass{padding:12px 14px;gap:6px;border-radius:18px}
-    .chips button{padding:3px 8px}
-  }
+  @media (max-height:170px){.stage{padding:5px}.card{padding:10px 12px;border-radius:16px;gap:4px}.dial{gap:0}}
 </style>
 </head>
 <body>
 <div class="stage">
-  <div class="glass">
+  <div class="card">
     <div class="top">
-      <div class="label"><span class="dot"></span>Study timer</div>
+      <div class="label"><i></i>Study timer</div>
       <div class="modes">
         <button type="button" id="mFocus" class="active">Focus</button>
         <button type="button" id="mBreak">Break</button>
       </div>
     </div>
     <div class="dial">
-      <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
-        <defs>
-          <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#B83A4A"/><stop offset="1" stop-color="#702332"/>
-          </linearGradient>
-        </defs>
-        <circle class="track" cx="100" cy="100" r="84" fill="none" stroke-width="7"/>
-        <circle class="bar" id="bar" cx="100" cy="100" r="84" fill="none" stroke-width="7" stroke-linecap="round"/>
-      </svg>
-      <div class="center">
-        <div class="time" id="display">25:00</div>
-        <div class="modeLabel" id="modeLabel">Focus</div>
-      </div>
+      <div class="time" id="display">25:00</div>
+      <div class="modeLabel" id="modeLabel">Focus</div>
     </div>
+    <div class="progress"><i id="bar"></i></div>
     <div class="controls">
       <div class="chips" id="chips"></div>
       <button type="button" class="primary" id="toggle">Start</button>
@@ -84,7 +64,6 @@
 </div>
 <script>
 (function(){
-  var circ=2*Math.PI*84;
   var bar=document.getElementById('bar');
   var display=document.getElementById('display');
   var modeLabel=document.getElementById('modeLabel');
@@ -92,15 +71,13 @@
   var chipsEl=document.getElementById('chips');
   var mFocus=document.getElementById('mFocus');
   var mBreak=document.getElementById('mBreak');
-  bar.style.strokeDasharray=circ;
-
   var state={mode:'focus',focus:25,brk:5,remaining:25*60,total:25*60,running:false,timer:null};
   var presets={focus:[25,45,60],break:[5,10,15]};
 
   function fmt(s){var m=Math.floor(s/60),x=s%60;return String(m).padStart(2,'0')+':'+String(x).padStart(2,'0');}
   function render(){
     display.textContent=fmt(state.remaining);
-    bar.style.strokeDashoffset=String(circ*(1-state.remaining/state.total));
+    bar.style.width=String(100*state.remaining/state.total)+'%';
     modeLabel.textContent=state.mode==='focus'?'Focus':'Break';
     mFocus.classList.toggle('active',state.mode==='focus');
     mBreak.classList.toggle('active',state.mode==='break');
@@ -126,8 +103,7 @@
     render();
   }
   function setMode(m){
-    stop();
-    state.mode=m;
+    stop();state.mode=m;
     state.total=(m==='focus'?state.focus:state.brk)*60;
     state.remaining=state.total;
     toggleBtn.textContent='Start';
