@@ -8,16 +8,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#111216;--surface:#191B20;--surface2:#22242B;--text:#F4F1EA;--muted:#999BA5;--burgundy:#702332;--crimson:#B83A4A;--border:rgba(244,241,234,.09);--border2:rgba(244,241,234,.18)}
+  :root{--bg:#111214;--surface:#191A1D;--surface2:#242529;--text:#F3F3F3;--muted:#92949B;--burgundy:#79222F;--crimson:#B52D3B;--border:rgba(243,243,243,.09);--border2:rgba(243,243,243,.18)}
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:#0F1013}
+  html,body{margin:0;height:100%;background:#111214}
   body{font-family:"Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text)}
   button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-  .stage{height:100%;padding:clamp(6px,1.2vw,12px);background:#0F1013}
+  .stage{height:100%;padding:clamp(6px,1.2vw,12px);background:#111214}
   .card{height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:7px;
     padding:clamp(12px,1.7vw,18px) clamp(13px,1.9vw,20px);border-radius:20px;
-    background:linear-gradient(155deg,#1B1D22,#111216);border:1px solid var(--border);
-    box-shadow:inset 0 1px 0 rgba(244,241,234,.06),0 10px 30px rgba(0,0,0,.25)}
+    background:linear-gradient(155deg,#242529,#111214);border:1px solid var(--border);
+    box-shadow:inset 0 1px 0 rgba(243,243,243,.06),0 10px 30px rgba(0,0,0,.25)}
   .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .label{display:flex;align-items:center;gap:7px;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
   .label i{width:6px;height:6px;border-radius:50%;background:var(--crimson);display:inline-block}
@@ -27,13 +27,13 @@
   .dial{display:flex;flex-direction:column;align-items:center;gap:1px;margin-top:-2px}
   .time{font-size:clamp(26px,5.6vh,36px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.8px;line-height:1}
   .modeLabel{font-size:9px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted)}
-  .progress{height:4px;border-radius:99px;background:rgba(244,241,234,.08);overflow:hidden}
+  .progress{height:4px;border-radius:99px;background:rgba(243,243,243,.08);overflow:hidden}
   .progress i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,var(--burgundy),var(--crimson));transition:width .45s linear}
   .controls{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:center}
   .chips{display:flex;gap:4px}
   .chips button{padding:3px 7px;border-radius:8px;border:1px solid var(--border);font-size:10px;color:var(--muted);transition:all .2s ease}
-  .chips button.active{color:var(--text);border-color:rgba(184,58,74,.6);background:rgba(184,58,74,.15)}
-  .primary{padding:5px 12px;border-radius:9px;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(180deg,var(--crimson),#93303c);min-width:62px;transition:filter .2s ease}
+  .chips button.active{color:var(--text);border-color:rgba(181,45,59,.6);background:rgba(181,45,59,.15)}
+  .primary{padding:5px 12px;border-radius:9px;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(180deg,var(--crimson),#79222F);min-width:62px;transition:filter .2s ease}
   .primary:hover{filter:brightness(1.08)}
   .ghost{padding:5px 9px;border-radius:9px;font-size:10px;color:var(--muted);border:1px solid var(--border)}
   .ghost:hover{color:var(--text);border-color:var(--border2)}
