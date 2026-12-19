@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Timer</title>
+<style>
+  :root{
+    --bg:#0B0B0D;
+    --text:#F5F5F6;
+    --muted:#8A8A93;
+    --line:rgba(255,255,255,.08);
+    --red:#B32020;
+    --red-soft:#7F1616;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:transparent}
+  body{
+    display:flex;
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    color:var(--text);
+  }
+  button{font:inherit;color:inherit;cursor:pointer}
+  .card{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:14px;
+    padding:22px 22px 20px;
+    border-radius:22px;
+    background:
+      radial-gradient(120% 140% at 100% 0%, rgba(255,255,255,.06), rgba(255,255,255,0) 55%),
+      var(--bg);
+    border:1px solid var(--line);
+  }
+  .top{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted);
+  }
+  .label{display:flex;align-items:center;gap:8px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block}
+  .status{letter-spacing:1.4px}
+  .ring-wrap{position:relative;display:flex;align-items:center;justify-content:center;min-height:150px}
+  svg.ring{width:min(168px,52vw);height:auto;transform:rotate(-90deg)}
+  .track{stroke:rgba(255,255,255,.08)}
+  .bar{stroke:var(--red);transition:stroke-dashoffset .4s linear}
+  .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+  .time{font-size:clamp(28px,7vw,36px);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:1px;line-height:1}
+  .sub{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}
+  .controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+  .presets{display:flex;gap:6px;margin-right:4px}
+  .presets button{
+    border:1px solid var(--line);background:rgba(255,255,255,.03);
+    border-radius:9px;padding:6px 10px;font-size:12px;color:var(--muted);
+  }
+  .presets button.active{color:#fff;border-color:rgba(179,32,32,.8);background:rgba(179,32,32,.16)}
+  .primary{
+    border:1px solid rgba(179,32,32,.9);background:var(--red);color:#fff;font-weight:600;
+    border-radius:10px;padding:8px 16px;font-size:13px;min-width:84px;
+  }
+  .ghost{
+    border:1px solid var(--line);background:transparent;border-radius:10px;
+    padding:8px 12px;font-size:12px;color:var(--muted);
+  }
+  .hint{font-size:10px;color:var(--muted);text-align:center;letter-spacing:.4px}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="top">
+      <span class="label"><span class="dot"></span>Study timer</span>
+      <span class="status" id="status">READY</span>
+    </div>
+    <div class="ring-wrap">
+      <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+        <circle class="track" cx="100" cy="100" r="86" fill="none" stroke-width="8"/>
+        <circle class="bar" id="bar" cx="100" cy="100" r="86" fill="none" stroke-width="8" stroke-linecap="round"/>
+      </svg>
+      <div class="center">
+        <div class="time" id="display">25:00</div>
+        <div class="sub" id="sub">minutes</div>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="presets">
+        <button type="button" data-min="25" class="active">25</button>
+        <button type="button" data-min="45">45</button>
+        <button type="button" data-min="60">60</button>
+      </div>
+      <button type="button" class="primary" id="toggle">Start</button>
+      <button type="button" class="ghost" id="reset">Reset</button>
+    </div>
+    <div class="hint" id="hint">Focus · 25 minutes</div>
+  </div>
+<script>
+  (function () {
+    var total = 25 * 60;
+    var remaining = total;
+    var timer = null;
+    var running = false;
+    var circ = 2 * Math.PI * 86;
+    var bar = document.getElementById('bar');
+    var display = document.getElementById('display');
+    var statusEl = document.getElementById('status');
+    var hint = document.getElementById('hint');
+    var toggleBtn = document.getElementById('toggle');
+    var presetBtns = Array.prototype.slice.call(document.querySelectorAll('.presets button'));
+
+    bar.style.strokeDasharray = circ;
+
+    function fmt(s) {
+      var m = Math.floor(s / 60), sec = s % 60;
+      return String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+    }
+    function render() {
+      display.textContent = fmt(remaining);
+      bar.style.strokeDashoffset = String(circ * (1 - (remaining / total)));
+    }
+    function beep() {
+      try {
+        var Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        var ctx = new Ctx();
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = 660;
+        gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.9);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 1);
+      } catch (e) {}
+    }
+    function stopTimer() {
+      if (timer) { clearInterval(timer); timer = null; }
+      running = false;
+    }
+    function tick() {
+      remaining -= 1;
+      if (remaining <= 0) {
+        remaining = 0;
+        stopTimer();
+        statusEl.textContent = 'DONE';
+        toggleBtn.textContent = 'Start';
+        hint.textContent = 'Session complete';
+        beep();
+      }
+      render();
+    }
+    function setTotal(mins) {
+      stopTimer();
+      total = mins * 60;
+      remaining = total;
+      statusEl.textContent = 'READY';
+      toggleBtn.textContent = 'Start';
+      hint.textContent = 'Focus · ' + mins + ' minutes';
+      presetBtns.forEach(function (b) { b.classList.toggle('active', Number(b.dataset.min) === mins); });
+      render();
+    }
+    toggleBtn.addEventListener('click', function () {
+      if (running) {
+        stopTimer();
+        statusEl.textContent = 'PAUSED';
+        toggleBtn.textContent = 'Resume';
+      } else {
+        if (remaining === 0) remaining = total;
+        running = true;
+        statusEl.textContent = 'FOCUS';
+        toggleBtn.textContent = 'Pause';
+        timer = setInterval(tick, 1000);
+      }
+    });
+    document.getElementById('reset').addEventListener('click', function () { setTotal(Math.round(total / 60)); });
+    presetBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (running && !confirm('Stop the current session and switch?')) return;
+        setTotal(Number(b.dataset.min));
+      });
+    });
+    render();
+  })();
+</script>
+</body>
+</html>

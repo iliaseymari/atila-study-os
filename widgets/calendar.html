@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar</title>
+<style>
+  :root{
+    --bg:#0B0B0D;
+    --text:#F5F5F6;
+    --muted:#8A8A93;
+    --line:rgba(255,255,255,.08);
+    --red:#B32020;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:transparent}
+  body{
+    display:flex;
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    color:var(--text);
+  }
+  button{font:inherit;color:inherit;cursor:pointer}
+  .card{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    padding:22px 22px 20px;
+    border-radius:22px;
+    background:
+      radial-gradient(120% 140% at 100% 100%, rgba(255,255,255,.05), rgba(255,255,255,0) 55%),
+      var(--bg);
+    border:1px solid var(--line);
+  }
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .label{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted)}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block}
+  .nav{display:flex;align-items:center;gap:4px}
+  .nav button{
+    border:1px solid var(--line);background:rgba(255,255,255,.03);
+    border-radius:8px;padding:3px 8px;font-size:12px;color:var(--muted);line-height:1.2;
+  }
+  .nav button:hover{color:#fff}
+  .month{font-size:clamp(17px,3vw,20px);font-weight:600;letter-spacing:.3px}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+  .grid.head .d{font-size:9px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);padding-bottom:2px}
+  .day{
+    position:relative;display:flex;align-items:center;justify-content:center;
+    height:clamp(28px,4.4vw,34px);border-radius:9px;font-size:12.5px;color:#D9D9DD;
+    font-variant-numeric:tabular-nums;
+  }
+  .day.dim{color:rgba(255,255,255,.22)}
+  .day.today{background:var(--red);color:#fff;font-weight:700}
+  .day.today::after{content:'';position:absolute;bottom:3px;width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.75)}
+  .foot{font-size:10px;color:var(--muted);letter-spacing:.4px}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="top">
+      <span class="label"><span class="dot"></span>Calendar</span>
+      <div class="nav">
+        <button type="button" id="prev" aria-label="Previous month">‹</button>
+        <button type="button" id="todayBtn">Today</button>
+        <button type="button" id="next" aria-label="Next month">›</button>
+      </div>
+    </div>
+    <div class="month" id="month">—</div>
+    <div class="grid head" id="head"></div>
+    <div class="grid" id="days"></div>
+    <div class="foot" id="foot">&nbsp;</div>
+  </div>
+<script>
+  (function () {
+    var heads = ['Sa','Su','Mo','Tu','We','Th','Fr'];
+    var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var view = new Date();
+    view.setDate(1);
+    var headEl = document.getElementById('head');
+    var daysEl = document.getElementById('days');
+    var monthEl = document.getElementById('month');
+    var footEl = document.getElementById('foot');
+
+    heads.forEach(function (h) {
+      var el = document.createElement('div');
+      el.className = 'd';
+      el.textContent = h;
+      headEl.appendChild(el);
+    });
+
+    function sameDay(a, b) {
+      return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+    }
+
+    function render() {
+      var y = view.getFullYear(), m = view.getMonth();
+      monthEl.textContent = months[m] + ' ' + y;
+      daysEl.innerHTML = '';
+      var first = new Date(y, m, 1);
+      var offset = (first.getDay() + 1) % 7; // week starts Saturday
+      var daysInMonth = new Date(y, m + 1, 0).getDate();
+      var prevDays = new Date(y, m, 0).getDate();
+      var today = new Date();
+      var cells = 42;
+      for (var i = 0; i < cells; i++) {
+        var dayNum, cellDate, dim = false;
+        if (i < offset) {
+          dayNum = prevDays - offset + i + 1;
+          cellDate = new Date(y, m - 1, dayNum);
+          dim = true;
+        } else if (i >= offset + daysInMonth) {
+          dayNum = i - offset - daysInMonth + 1;
+          cellDate = new Date(y, m + 1, dayNum);
+          dim = true;
+        } else {
+          dayNum = i - offset + 1;
+          cellDate = new Date(y, m, dayNum);
+        }
+        var el = document.createElement('div');
+        el.className = 'day' + (dim ? ' dim' : '') + (sameDay(cellDate, today) ? ' today' : '');
+        el.textContent = dayNum;
+        daysEl.appendChild(el);
+      }
+      var tn = today.getDate();
+      footEl.textContent = today.getDate() + ' ' + months[today.getMonth()] + ' ' + today.getFullYear() + ' — today';
+    }
+
+    document.getElementById('prev').addEventListener('click', function () { view.setMonth(view.getMonth() - 1); render(); });
+    document.getElementById('next').addEventListener('click', function () { view.setMonth(view.getMonth() + 1); render(); });
+    document.getElementById('todayBtn').addEventListener('click', function () { view = new Date(); view.setDate(1); render(); });
+    render();
+  })();
+</script>
+</body>
+</html>
