@@ -59,6 +59,11 @@
   .dates{display:flex;flex-direction:column;gap:4px;margin-top:2px}
   .date{font-size:14px;color:#D9D9DD}
   .date.fa{font-size:12px;color:var(--muted);direction:rtl;text-align:left}
+  @media (max-height: 240px){
+    .card{padding:16px 20px;gap:6px}
+    #hm{font-size:34px}
+    .date.fa{display:none}
+  }
 </style>
 </head>
 <body>
