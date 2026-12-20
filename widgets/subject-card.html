@@ -84,7 +84,7 @@
     heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>'
   };
   var SUBJECTS={
-    farsi:{name:'ادبیات فارسی',exam:'2026-12-27',hard:true,icon:'book',unit:'درس',preset:[['درس ۱ و ۲',false,true,2],['درس ۳',false,false,1],['درس ۴',false,false,1],['درس ۵',false,false,1],['درس ۶',false,false,1],['درس ۷',false,false,1],['درس ۸',false,false,1]]},
+    farsi:{name:'ادبیات فارسی',exam:'2026-12-27',hard:true,icon:'book',unit:'درس',preset:[['درس ۱',false,true,1],['درس ۲',false,false,1],['درس ۳',false,false,1],['درس ۴',false,false,1],['درس ۵',false,false,1],['درس ۶',false,false,1],['درس ۷',false,false,1],['درس ۸',false,false,1]]},
     payam:{name:'پیام‌های آسمانی',exam:'2026-12-28',hard:false,icon:'feather',unit:'تسک',preset:[]},
     negarash:{name:'نگارش',exam:'2026-12-29',hard:false,icon:'pen',unit:'تسک',preset:[]},
     motaleat:{name:'مطالعات اجتماعی',exam:'2026-12-30',hard:false,icon:'globe',unit:'تسک',preset:[]},
@@ -96,7 +96,7 @@
     arabic:{name:'عربی',exam:'2027-01-11',hard:true,icon:'bookmark',unit:'تسک',preset:[]},
     quran:{name:'قرآن',exam:'2027-01-12',hard:false,icon:'heart',unit:'تسک',preset:[]}
   };
-  var KEY='atila-study-os-subjects-v2';
+  var KEY='atila-study-os-subjects-v3';
   var qs=new URLSearchParams(location.search);
   var id=(location.hash||'').replace('#','')||qs.get('id')||'farsi';
   var s=SUBJECTS[id]||SUBJECTS.farsi;
