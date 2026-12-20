@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subject card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--surface:#191A1D;--surface2:#242529;--text:#F3F3F3;--muted:#92949B;--crimson:#B52D3B;--burgundy:#79222F;--border:rgba(243,243,243,.10)}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:transparent}
+  body{font-family:"Vazirmatn",Tahoma,ui-sans-serif,system-ui,sans-serif;color:var(--text);padding:0}
+  .card{
+    position:relative;display:flex;flex-direction:column;gap:9px;padding:14px 14px 11px;border-radius:18px;
+    background:linear-gradient(160deg,#1D1E22 0%,var(--surface) 60%,#151619 100%);
+    border:1px solid var(--border);box-shadow:0 8px 22px rgba(0,0,0,.28),inset 0 1px 0 rgba(243,243,243,.04);
+    overflow:hidden;transition:border-color .3s ease;
+  }
+  .card:hover{border-color:rgba(181,45,59,.42)}
+  .card::before{content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;
+    background:radial-gradient(340px 110px at 100% 0%,rgba(181,45,59,.10),transparent 70%)}
+  .head{display:flex;align-items:center;gap:9px;position:relative}
+  .badge{flex:0 0 auto;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(155deg,#26272B,#131417);border:1px solid rgba(243,243,243,.12);
+    box-shadow:inset 0 1px 0 rgba(243,243,243,.10),0 4px 12px rgba(0,0,0,.35)}
+  .badge svg{width:17px;height:17px;color:#F3F3F3}
+  .card.hard .badge{background:linear-gradient(155deg,#3a161d,#1a1012);border-color:rgba(181,45,59,.45)}
+  .card.hard .badge svg{color:#f0b7bd}
+  .name{font-size:14px;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sub{font-size:10px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sub b{color:#d9d9dc;font-weight:600}
+  .progress-row{display:flex;align-items:center;gap:8px;position:relative}
+  .track{flex:1;height:6px;border-radius:999px;background:var(--surface2);overflow:hidden;border:1px solid rgba(243,243,243,.05)}
+  .fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--burgundy),var(--crimson));transition:width .45s cubic-bezier(.2,.7,.2,1)}
+  .pct{font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;min-width:38px;text-align:left}
+  .tasks{display:flex;flex-direction:column;gap:5px;max-height:104px;overflow:auto;padding-left:2px;position:relative;scrollbar-width:thin;scrollbar-color:#3a3b40 transparent}
+  .task{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:10px;background:rgba(36,37,41,.55);border:1px solid rgba(243,243,243,.05);cursor:pointer;user-select:none;transition:background .2s,border-color .2s}
+  .task:hover{background:rgba(36,37,41,.9);border-color:rgba(243,243,243,.10)}
+  .task .txt{font-size:11.5px;line-height:1.45;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .task .today-tag{font-size:8.5px;font-weight:700;color:#fff;background:var(--crimson);border-radius:999px;padding:1px 6px;flex:0 0 auto}
+  .task.done .txt{color:var(--muted);text-decoration:line-through}
+  .task.done .today-tag{background:var(--burgundy);opacity:.75}
+  .tick{flex:0 0 auto;width:18px;height:18px;border-radius:50%;border:1.5px solid #6c6e75;display:grid;place-items:center;background:transparent;transition:all .22s ease;padding:0}
+  .tick svg{width:10px;height:10px;opacity:0;transform:scale(.5);transition:all .22s ease}
+  .task.done .tick{border-color:var(--crimson);background:var(--crimson);box-shadow:0 0 0 3px rgba(181,45,59,.16)}
+  .task.done .tick svg{opacity:1;transform:scale(1)}
+  .empty{font-size:10.5px;color:var(--muted);padding:4px 2px;line-height:1.6}
+  .add-row{display:flex;align-items:center;gap:6px;position:relative}
+  .add-btn{display:inline-flex;align-items:center;gap:5px;font-family:inherit;font-size:10px;font-weight:600;color:#d7d7da;background:rgba(36,37,41,.8);border:1px dashed rgba(243,243,243,.18);border-radius:9px;padding:5px 9px;cursor:pointer;transition:all .2s}
+  .add-btn:hover{border-color:var(--crimson);color:#fff;background:rgba(181,45,59,.16)}
+  .add-btn svg{width:11px;height:11px}
+  .add-input{flex:1;font-family:inherit;font-size:11px;color:var(--text);background:#0f1012;border:1px solid rgba(181,45,59,.5);border-radius:9px;padding:5px 8px;outline:none;min-width:0}
+  .add-input::placeholder{color:#6c6e75}
+  .add-save{font-family:inherit;font-size:10px;font-weight:700;background:var(--crimson);color:#fff;border:0;border-radius:9px;padding:5px 9px;cursor:pointer}
+  .foot{padding-top:8px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;position:relative}
+  .exam{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:#d7d7da}
+  .exam svg{width:12px;height:12px;color:var(--crimson);flex:0 0 auto}
+  .exam .days{font-weight:700;color:#F3F3F3}
+  .exam .persian{color:var(--muted);font-size:9px}
+  .exam.urgent .days{color:#ff9aa5}
+  .review{display:inline-flex;align-items:center;gap:4px;font-family:inherit;font-size:9.5px;font-weight:600;color:#d7d7da;background:rgba(121,34,47,.22);border:1px solid rgba(181,45,59,.35);border-radius:999px;padding:3px 8px;cursor:pointer;transition:all .2s}
+  .review:hover{background:rgba(181,45,59,.35);color:#fff}
+  .review svg{width:10px;height:10px}
+  .review .count{background:#111214;border-radius:999px;padding:0 5px;font-size:9px;line-height:15px;min-width:16px;text-align:center}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function(){
+  var ICONS={
+    book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+    feather:'<path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/>',
+    pen:'<path d="M12 20h9"/><path d="M16.38 3.62a2.12 2.12 0 0 1 3 3L7.37 18.63 3 20l1.37-4.37z"/>',
+    globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+    sigma:'<path d="M18 7V4H6l6 8-6 8h12v-3"/>',
+    languages:'<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
+    spell:'<path d="m6 16 6-12 6 12"/><path d="M8 12h8"/><path d="M16 20l2 2 4-4"/>',
+    flask:'<path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/>',
+    shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+    bookmark:'<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M5 10h14"/>',
+    heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>'
+  };
+  var SUBJECTS={
+    farsi:{name:'ادبیات فارسی',exam:'2026-12-27',hard:true,icon:'book',preset:[['درس ۱',false,true],['درس ۲',false,true],['درس ۳',false,false],['درس ۴',false,false],['درس ۵',false,false],['درس ۶',false,false],['درس ۷',false,false],['درس ۸',false,false]]},
+    payam:{name:'پیام‌های آسمانی',exam:'2026-12-28',hard:false,icon:'feather',preset:[]},
+    negarash:{name:'نگارش',exam:'2026-12-29',hard:false,icon:'pen',preset:[]},
+    motaleat:{name:'مطالعات اجتماعی',exam:'2026-12-30',hard:false,icon:'globe',preset:[]},
+    math:{name:'ریاضی',exam:'2027-01-02',hard:true,icon:'sigma',preset:[['فصل ۱',true,false],['فصل ۲',true,false],['فصل ۳',false,true],['فصل ۴',false,false],['فصل ۵',false,false]]},
+    english:{name:'زبان انگلیسی',exam:'2027-01-04',hard:false,icon:'languages',preset:[]},
+    emla:{name:'املای فارسی',exam:'2027-01-05',hard:false,icon:'spell',preset:[]},
+    science:{name:'علوم تجربی',exam:'2027-01-09',hard:true,icon:'flask',preset:[]},
+    defense:{name:'آمادگی دفاعی',exam:'2027-01-10',hard:false,icon:'shield',preset:[]},
+    arabic:{name:'عربی',exam:'2027-01-11',hard:true,icon:'bookmark',preset:[]},
+    quran:{name:'قرآن',exam:'2027-01-12',hard:false,icon:'heart',preset:[]}
+  };
+  var KEY='atila-study-os-subjects-v1';
+  var qs=new URLSearchParams(location.search);
+  var id=qs.get('id')||'farsi';
+  var s=SUBJECTS[id]||SUBJECTS.farsi;
+  var state;
+  function load(){try{state=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){state=null;}if(!state||!state.tasks)state={tasks:{},reviews:{}};
+    Object.keys(SUBJECTS).forEach(function(k){if(!state.tasks[k])state.tasks[k]=SUBJECTS[k].preset.map(function(p,i){return{id:'p'+i,text:p[0],done:p[1],today:p[2]};});if(typeof state.reviews[k]!=='number')state.reviews[k]=0;});}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+  function fa(n){return Number(n).toLocaleString('fa-IR');}
+  function daysLeft(iso){var n=new Date();var t0=new Date(n.getFullYear(),n.getMonth(),n.getDate());return Math.round((new Date(iso+'T00:00:00')-t0)/86400000);}
+  function persianDate(iso){try{return new Intl.DateTimeFormat('fa-IR-u-ca-persian',{day:'numeric',month:'long'}).format(new Date(iso+'T00:00:00'));}catch(e){return '';}}
+  function icon(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+ICONS[n]+'</svg>';}
+  var root=document.getElementById('root');
+  function render(){
+    load();
+    var tasks=state.tasks[id]||[];
+    var total=tasks.length,done=tasks.filter(function(t){return t.done;}).length;
+    var pct=total?Math.round(done/total*100):0;
+    var d=daysLeft(s.exam);
+    var dayTxt=d>0?fa(d)+' روز مانده':(d===0?'امروز':'گذشت');
+    root.innerHTML='<article class="card'+(s.hard?' hard':'')+'">'+
+      '<div class="head"><div class="badge">'+icon(s.icon)+'</div><div style="min-width:0"><div class="name">'+s.name+'</div><div class="sub"><b>'+fa(done)+'</b> از <b>'+fa(total)+'</b> '+(id==='math'?'فصل':'تسک')+'</div></div></div>'+
+      '<div class="progress-row"><div class="track"><div class="fill" style="width:'+pct+'%"></div></div><div class="pct">'+fa(pct)+'٪</div></div>'+
+      '<div class="tasks">'+(tasks.length?tasks.map(function(t,i){return '<div class="task'+(t.done?' done':'')+'" data-i="'+i+'"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="txt">'+t.text+'</span>'+(t.today&&!t.done?'<span class="today-tag">امروز</span>':'')+'</div>';}).join(''):'<div class="empty">هنوز تسکی برای این درس نگذاشتیم.</div>')+'</div>'+
+      '<div class="add-row"><button class="add-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> افزودن تسک</button></div>'+
+      '<div class="foot"><span class="exam'+(d<=3&&d>=0?' urgent':'')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span class="days">'+dayTxt+'</span><span class="persian">· '+persianDate(s.exam)+'</span></span>'+
+      (s.hard?'<button class="review" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> مرور <span class="count">'+fa(state.reviews[id]||0)+'</span></button>':'')+'</div></article>';
+    root.querySelectorAll('.task').forEach(function(el){el.addEventListener('click',function(){var i=+el.getAttribute('data-i');state.tasks[id][i].done=!state.tasks[id][i].done;save();render();});});
+    var addBtn=root.querySelector('.add-btn');
+    if(addBtn)addBtn.addEventListener('click',function(){
+      var row=root.querySelector('.add-row');
+      row.innerHTML='<input class="add-input" placeholder="مثلاً حل تمرین صفحه ۷۷" maxlength="80"><button class="add-save" type="button">افزودن</button>';
+      var inp=row.querySelector('.add-input');inp.focus();
+      function commit(){var v=inp.value.trim();if(v){state.tasks[id].push({id:'c'+Date.now(),text:v,done:false,today:true});save();render();}else{render();}}
+      row.querySelector('.add-save').addEventListener('click',commit);
+      inp.addEventListener('keydown',function(ev){if(ev.key==='Enter')commit();if(ev.key==='Escape')render();});
+    });
+    var rv=root.querySelector('.review');
+    if(rv)rv.addEventListener('click',function(){state.reviews[id]=(state.reviews[id]||0)+1;save();render();});
+  }
+  window.addEventListener('storage',function(e){if(e.key===KEY)render();});
+  render();
+})();
+</script>
+</body>
+</html>
