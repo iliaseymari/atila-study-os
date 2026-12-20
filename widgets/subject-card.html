@@ -98,7 +98,7 @@
   };
   var KEY='atila-study-os-subjects-v1';
   var qs=new URLSearchParams(location.search);
-  var id=qs.get('id')||'farsi';
+  var id=(location.hash||'').replace('#','')||qs.get('id')||'farsi';
   var s=SUBJECTS[id]||SUBJECTS.farsi;
   var state;
   function load(){try{state=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){state=null;}if(!state||!state.tasks)state={tasks:{},reviews:{}};
