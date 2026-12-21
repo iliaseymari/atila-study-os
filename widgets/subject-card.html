@@ -40,6 +40,7 @@
   .task:hover{background:rgba(36,37,41,.9);border-color:rgba(243,243,243,.10)}
   .task .txt{font-size:11.5px;line-height:1.45;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .task .today-tag{font-size:8.5px;font-weight:700;color:#fff;background:var(--crimson);border-radius:999px;padding:1px 6px;flex:0 0 auto}
+  .task .today-tag.tomorrow-tag{background:var(--surface2);color:#d7d7da;border:1px solid rgba(243,243,243,.14)}
   .task.done .txt{color:var(--muted);text-decoration:line-through}
   .task.done .today-tag{background:var(--burgundy);opacity:.75}
   .tick{flex:0 0 auto;width:18px;height:18px;border-radius:50%;border:1.5px solid #6c6e75;display:grid;place-items:center;background:transparent;transition:all .22s ease;padding:0}
@@ -90,7 +91,7 @@
     payam:{name:'پیام‌های آسمانی',exam:'2027-01-13',hard:false,icon:'feather',unit:'درس',preset:lessons('درس',6)},
     negarash:{name:'نگارش',exam:'2026-12-29',hard:false,icon:'pen',unit:'درس',preset:lessons('درس',8)},
     motaleat:{name:'مطالعات اجتماعی',exam:'2026-12-30',hard:false,icon:'globe',unit:'درس',preset:lessons('درس',12)},
-    math:{name:'ریاضی',exam:'2027-01-02',hard:true,icon:'sigma',unit:'فصل',preset:[['فصل ۱',true,false,1],['فصل ۲',true,false,1],['فصل ۳',true,false,1],['فصل ۴',false,true,1]]},
+    math:{name:'ریاضی',exam:'2027-01-02',hard:true,icon:'sigma',unit:'بخش',preset:[['فصل ۱',true,false,1],['فصل ۲',true,false,1],['فصل ۳',true,false,1],['فصل ۴ — قسمت ۱',false,true,1],['فصل ۴ — قسمت ۲',false,false,1,true]]},
     english:{name:'زبان انگلیسی',exam:'2027-01-04',hard:false,icon:'languages',unit:'درس',preset:lessons('درس',3)},
     emla:{name:'املای فارسی',exam:'2027-01-05',hard:false,icon:'spell',unit:'درس',preset:lessons('درس',8)},
     science:{name:'علوم تجربی',exam:'2027-01-09',hard:true,icon:'flask',unit:'فصل',preset:lessons('فصل',7)},
@@ -98,13 +99,13 @@
     arabic:{name:'عربی',exam:'2027-01-11',hard:true,icon:'bookmark',unit:'تسک',preset:[['مرور کامل',false,false,1]]},
     quran:{name:'قرآن',exam:'2027-01-12',hard:false,icon:'heart',unit:'تسک',preset:[['تا پایان صفحه ۵۹',false,false,1]]}
   };
-  var KEY='atila-study-os-subjects-v5';
+  var KEY='atila-study-os-subjects-v6';
   var qs=new URLSearchParams(location.search);
   var id=(location.hash||'').replace('#','')||qs.get('id')||'farsi';
   var s=SUBJECTS[id]||SUBJECTS.farsi;
   var state;
   function load(){try{state=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){state=null;}if(!state||!state.tasks)state={tasks:{},reviews:{}};
-    Object.keys(SUBJECTS).forEach(function(k){if(!state.tasks[k])state.tasks[k]=SUBJECTS[k].preset.map(function(p,i){return{id:'p'+i,text:p[0],done:p[1],today:p[2],weight:p[3]||1};});if(typeof state.reviews[k]!=='number')state.reviews[k]=0;});}
+    Object.keys(SUBJECTS).forEach(function(k){if(!state.tasks[k])state.tasks[k]=SUBJECTS[k].preset.map(function(p,i){return{id:'p'+i,text:p[0],done:p[1],today:p[2],weight:p[3]||1,tomorrow:!!p[4]};});if(typeof state.reviews[k]!=='number')state.reviews[k]=0;});}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
   function fa(n){return Number(n).toLocaleString('fa-IR');}
   function daysLeft(iso){var n=new Date();var t0=new Date(n.getFullYear(),n.getMonth(),n.getDate());return Math.round((new Date(iso+'T00:00:00')-t0)/86400000);}
@@ -122,7 +123,7 @@
     root.innerHTML='<article class="card'+(s.hard?' hard':'')+'">'+
       '<div class="head"><div class="badge">'+icon(s.icon)+'</div><div style="min-width:0"><div class="name">'+s.name+'</div><div class="sub"><b>'+fa(done)+'</b> از <b>'+fa(total)+'</b> '+(s.unit||'تسک')+'</div></div></div>'+
       '<div class="progress-row"><div class="track"><div class="fill" style="width:'+pct+'%"></div></div><div class="pct">'+fa(pct)+'٪</div></div>'+
-      '<div class="tasks">'+(tasks.length?tasks.map(function(t,i){return '<div class="task'+(t.done?' done':'')+'" data-i="'+i+'"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="txt">'+t.text+'</span>'+(t.today&&!t.done?'<span class="today-tag">امروز</span>':'')+'</div>';}).join(''):'<div class="empty">هنوز تسکی برای این درس نگذاشتیم.</div>')+'</div>'+
+      '<div class="tasks">'+(tasks.length?tasks.map(function(t,i){return '<div class="task'+(t.done?' done':'')+'" data-i="'+i+'"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="txt">'+t.text+'</span>'+(t.today&&!t.done?'<span class="today-tag">امروز</span>':'')+(t.tomorrow&&!t.done?'<span class="today-tag tomorrow-tag">فردا</span>':'')+'</div>';}).join(''):'<div class="empty">هنوز تسکی برای این درس نگذاشتیم.</div>')+'</div>'+
       '<div class="add-row"><button class="add-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> افزودن تسک</button></div>'+
       '<div class="foot"><span class="exam'+(d<=3&&d>=0?' urgent':'')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span class="days">'+dayTxt+'</span><span class="persian">· '+persianDate(s.exam)+'</span></span>'+
       (s.hard?'<button class="review" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> مرور <span class="count">'+fa(state.reviews[id]||0)+'</span></button>':'')+'</div></article>';
