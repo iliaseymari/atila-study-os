@@ -87,11 +87,11 @@
   function pd(n){return Number(n).toLocaleString('fa-IR');}
   function lessons(prefix,n){var a=[];for(var i=1;i<=n;i++)a.push([prefix+' '+pd(i),false,false,1]);return a;}
   var SUBJECTS={
-    farsi:{name:'ادبیات فارسی',exam:'2026-12-28',hard:true,icon:'book',unit:'درس',preset:[['درس ۱',true,false,1],['درس ۲',false,false,1,false,'2026-12-23'],['درس ۳',false,false,1],['درس ۴',false,false,1],['درس ۵',false,false,1],['درس ۶',false,false,1],['درس ۷',false,false,1],['درس ۸',false,false,1]]},
+    farsi:{name:'ادبیات فارسی',exam:'2026-12-28',hard:true,icon:'book',unit:'روز',preset:[['روز ۱',false,false,1,false,'2026-12-25'],['روز ۲',false,false,1],['روز ۳',false,false,1],['روز ۴',false,false,1]]},
     payam:{name:'پیام‌های آسمانی',exam:'2027-01-13',hard:false,icon:'feather',unit:'درس',preset:lessons('درس',6)},
     negarash:{name:'نگارش',exam:'2026-12-29',hard:false,icon:'pen',unit:'درس',preset:lessons('درس',8)},
     motaleat:{name:'مطالعات اجتماعی',exam:'2026-12-30',hard:false,icon:'globe',unit:'درس',preset:lessons('درس',12)},
-    math:{name:'ریاضی',exam:'2027-01-02',hard:true,icon:'sigma',unit:'بخش',preset:[['فصل ۱',true,false,1],['فصل ۲',true,false,1],['فصل ۳',true,false,1],['فصل ۴ — قسمت ۱',false,false,1,false,'2026-12-23'],['فصل ۴ — قسمت ۲',false,false,1,false,'2026-12-24']]},
+    math:{name:'ریاضی',exam:'2027-01-02',hard:true,icon:'sigma',unit:'بخش',preset:[['فصل ۱',true,false,1],['فصل ۲',true,false,1],['فصل ۳',true,false,1],['فصل ۴ — قسمت ۱',false,false,1,false,'2026-12-23'],['فصل ۴ — قسمت ۲',false,false,1,false,'2026-12-25']]},
     english:{name:'زبان انگلیسی',exam:'2027-01-04',hard:false,icon:'languages',unit:'درس',preset:lessons('درس',3)},
     emla:{name:'املای فارسی',exam:'2027-01-05',hard:false,icon:'spell',unit:'درس',preset:lessons('درس',8)},
     science:{name:'علوم تجربی',exam:'2027-01-09',hard:true,icon:'flask',unit:'فصل',preset:lessons('فصل',7)},
@@ -99,7 +99,7 @@
     arabic:{name:'عربی',exam:'2027-01-11',hard:true,icon:'bookmark',unit:'تسک',preset:[['مرور کامل',false,false,1]]},
     quran:{name:'قرآن',exam:'2027-01-12',hard:false,icon:'heart',unit:'تسک',preset:[['تا پایان صفحه ۵۹',false,false,1]]}
   };
-  var KEY='atila-study-os-subjects-v7';
+  var KEY='atila-study-os-subjects-v8';
   var qs=new URLSearchParams(location.search);
   var id=(location.hash||'').replace('#','')||qs.get('id')||'farsi';
   var s=SUBJECTS[id]||SUBJECTS.farsi;
